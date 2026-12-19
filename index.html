@@ -1,0 +1,1801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Battle of Kota Bharu | 1941</title>
+
+<style>
+
+/* =========================================
+   CSS DESIGN
+   ========================================= */
+
+:root {
+    --burgundy: #321a24;
+    --dark: #23131c;
+    --gold: #d9b486;
+    --cream: #f5f0e8;
+    --white: #fffdf8;
+    --text: #252028;
+    --muted: #625963;
+    --border: #d9cfc3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.8;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(32px, 4vw, 56px);
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+button {
+    font-family: inherit;
+}
+
+section {
+    padding: 90px 8%;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+:focus-visible {
+    outline: 3px solid #a7674c;
+    outline-offset: 4px;
+}
+
+/* NAVIGATION BAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--white);
+    box-shadow: 0 3px 20px rgba(0,0,0,0.06);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1500px;
+    margin: auto;
+    padding: 20px 6%;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    border: 1px solid #a7674c;
+    padding: 5px 10px;
+    font-size: 19px;
+}
+
+.logo small {
+    font-size: 16px;
+    color: #a7674c;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    align-items: center;
+}
+
+.nav-links a {
+    position: relative;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--burgundy);
+    transition: 0.3s;
+}
+
+.nav-links a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    background: #a7674c;
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.menu-button {
+    display: none;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    cursor: pointer;
+    color: var(--burgundy);
+}
+
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: #a7674c;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(
+        ellipse at top right,
+        #52313d,
+        var(--dark) 70%
+    );
+    color: var(--white);
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.subtitle {
+    color: var(--gold);
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 90px);
+    letter-spacing: -3px;
+    line-height: 1.05;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-date {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin: 25px 0;
+}
+
+.hero-description {
+    color: #e2d5d7;
+    font-size: 17px;
+    max-width: 480px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #f2d4b0;
+    transform: translateY(-3px);
+}
+
+.btn-text {
+    color: var(--white);
+    border-bottom: 1px solid var(--gold);
+    font-size: 14px;
+}
+
+.hero-image {
+    padding: 10px;
+    background: #e9d9c7;
+    box-shadow: 15px 20px 0 rgba(0,0,0,0.25);
+}
+
+.hero-image img {
+    height: auto;
+    object-fit: contain;
+}
+
+.image-credit {
+    margin-top: 25px;
+    color: #d8c4bb;
+    font-size: 12px;
+}
+
+.project-info {
+    color: #cdb9c0;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* GENERAL SECTION DESIGN */
+
+.section-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #885137;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HISTORY */
+
+.history {
+    background: var(--cream);
+}
+
+.history-container {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.history-content {
+    border-left: 1px solid var(--border);
+    padding-left: 40px;
+    color: var(--muted);
+}
+
+.history-content p {
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+/* TIMELINE */
+
+.timeline-section {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+.timeline-section .section-label {
+    color: var(--gold);
+}
+
+.timeline-section .section-description {
+    color: #e0cdd0;
+}
+
+.timeline-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.timeline-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 1px solid #987581;
+    padding-left: 20px;
+}
+
+.timeline-btn {
+    background: transparent;
+    border: 1px solid #987581;
+    padding: 16px 20px;
+    color: var(--white);
+    cursor: pointer;
+    text-align: left;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.timeline-btn:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.timeline-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+}
+
+.event-card {
+    background: var(--white);
+    color: var(--text);
+    padding: 45px;
+    border-top: 5px solid var(--gold);
+    min-height: 300px;
+}
+
+.event-date {
+    color: #a7674c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.event-card h3 {
+    font-size: 36px;
+}
+
+.event-card p {
+    color: var(--muted);
+}
+
+.event-card.animate {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0.4;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a7674c;
+    box-shadow: 0 15px 35px rgba(50,26,36,0.10);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 30px;
+}
+
+.card-label {
+    color: #a7674c;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: var(--muted);
+}
+
+.caption {
+    padding: 10px 20px;
+    font-size: 11px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+details {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+summary {
+    cursor: pointer;
+    color: #885137;
+    font-weight: bold;
+}
+
+.details-content {
+    margin-top: 15px;
+}
+
+.details-content p {
+    margin-bottom: 15px;
+}
+
+/* COMMANDERS */
+
+.commanders {
+    background: #e8dfd7;
+}
+
+.commander-card {
+    padding: 30px;
+}
+
+.commander-image {
+    height: 300px;
+    object-fit: contain;
+    background: #e6dfd5;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.commander-rank {
+    font-size: 14px;
+    color: #885137;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.commander-description {
+    color: var(--muted);
+}
+
+/* AFTERMATH */
+
+.aftermath-card {
+    padding: 30px;
+    border-top: 3px solid #a7674c;
+}
+
+.aftermath-card p {
+    color: var(--muted);
+}
+
+.conclusion {
+    margin-top: 30px;
+    padding: 30px;
+    background: #e8dfd7;
+    border-left: 4px solid #a7674c;
+}
+
+/* REFERENCES */
+
+.references {
+    background: var(--white);
+}
+
+.reference-card {
+    padding: 25px;
+}
+
+.reference-card h3 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.reference-card p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.reference-card a,
+.source-note a {
+    color: #885137;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.source-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+/* DOCUMENTARY */
+
+.documentary {
+    background: var(--dark);
+    color: var(--white);
+}
+
+.documentary .section-label {
+    color: var(--gold);
+}
+
+.documentary .section-description {
+    color: #e0cdd0;
+}
+
+.video-container {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--gold);
+    overflow: hidden;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-note {
+    max-width: 1000px;
+    margin: 20px auto;
+    color: #e0cdd0;
+    font-size: 14px;
+}
+
+.video-note a {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    background: #180f16;
+    color: #cdb9c0;
+    padding: 35px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.footer-logo {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: var(--white);
+}
+
+.footer-logo span {
+    color: var(--gold);
+}
+
+footer p {
+    font-size: 12px;
+}
+
+footer a {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+/* RESPONSIVE TABLET DESIGN */
+
+@media (max-width: 1100px) {
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        gap: 18px;
+        padding: 25px 6%;
+        background: var(--white);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero-container {
+        gap: 35px;
+    }
+
+}
+
+/* RESPONSIVE MOBILE DESIGN */
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .hero-container,
+    .history-container,
+    .timeline-container,
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .history-content {
+        padding-left: 0;
+        border: none;
+    }
+
+    .timeline-buttons {
+        border-left: none;
+        padding-left: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timeline-btn {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .event-card {
+        padding: 25px;
+        min-height: 250px;
+    }
+
+    .event-card h3 {
+        font-size: 28px;
+    }
+
+    .commander-image {
+        height: 260px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================================
+     HTML WEBSITE CONTENT
+     ========================================= -->
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <nav>
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">KB</span>
+            Kota Bharu <small>1941</small>
+        </a>
+
+        <button class="menu-button" id="menuButton"
+            aria-expanded="false" aria-controls="navLinks">
+            Menu ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#forces">Forces</a></li>
+            <li><a href="#commanders">Commanders</a></li>
+            <li><a href="#aftermath">Aftermath</a></li>
+            <li><a href="#references">Sources</a></li>
+            <li><a href="#documentary">Documentary</a></li>
+
+        </ul>
+
+    </nav>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-container">
+
+        <div>
+
+            <p class="subtitle">
+                World War II · The Malayan Campaign
+            </p>
+
+            <h1>
+                The Battle of<br>
+                <span>Kota Bharu</span>
+            </h1>
+
+            <p class="hero-date">
+                8 December 1941
+            </p>
+
+            <p class="hero-description">
+                Explore one of the most significant chapters
+                in Malaysian history and discover the historical
+                importance of the Battle of Kota Bharu during
+                the Second World War.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#history" class="btn">
+                    Explore the History ↘
+                </a>
+
+                <a href="#documentary" class="btn-text">
+                    Watch Documentary ↗
+                </a>
+
+            </div>
+
+            <p class="project-info">
+                Kelantan, British Malaya · Educational History Project
+            </p>
+
+        </div>
+
+        <div>
+
+            <div class="hero-image">
+
+                <img
+                    src="images/bachok-beach-1941.jpg"
+                    alt="Historical photograph of Bachok Beach in 1941"
+                >
+
+            </div>
+
+            <p class="image-credit">
+                Bachok Beach, July 1941 ·
+                <a href="https://www.awm.gov.au/collection/C315899"
+                    target="_blank" rel="noopener noreferrer">
+                    Australian War Memorial P02363.009
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HISTORY SECTION -->
+
+<section class="history" id="history">
+
+    <div class="history-container">
+
+        <div>
+
+            <p class="section-label">
+                Historical Background
+            </p>
+
+            <h2>
+                Before Dawn<br>
+                in Kota Bharu
+            </h2>
+
+        </div>
+
+        <div class="history-content">
+
+            <p>
+                The Battle of Kota Bharu took place on
+                8 December 1941 and marked the beginning
+                of the Malayan Campaign during World War II.
+            </p>
+
+            <p>
+                Kota Bharu was strategically important
+                because of its geographical location and
+                airfield. British Commonwealth forces,
+                including Indian troops and Australian air
+                personnel, were involved in the defence of
+                British Malaya.
+            </p>
+
+            <p>
+                The conflict became an important turning
+                point in Malaysian history, leading to
+                significant political and social changes
+                throughout the country.
+            </p>
+
+            <p class="source-note">
+                Sources:
+                <a href="#ref1">[1]</a>
+                <a href="#ref2">[2]</a>
+                <a href="#ref3">[3]</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TIMELINE SECTION -->
+
+<section class="timeline-section" id="timeline">
+
+    <div class="container">
+
+        <p class="section-label">Chronology</p>
+
+        <h2>Historical Timeline</h2>
+
+        <p class="section-description">
+            Select an event to discover more about its history.
+        </p>
+
+        <div class="timeline-container">
+
+            <div class="timeline-buttons">
+
+                <button class="timeline-btn active"
+                    data-event="0" aria-pressed="true">
+                    6–7 December 1941
+                </button>
+
+                <button class="timeline-btn"
+                    data-event="1" aria-pressed="false">
+                    8 December · Invasion
+                </button>
+
+                <button class="timeline-btn"
+                    data-event="2" aria-pressed="false">
+                    8 December · Allied Defence
+                </button>
+
+                <button class="timeline-btn"
+                    data-event="3" aria-pressed="false">
+                    8 December · The Battle
+                </button>
+
+                <button class="timeline-btn"
+                    data-event="4" aria-pressed="false">
+                    8–9 December · Aftermath
+                </button>
+
+            </div>
+
+            <article class="event-card" id="eventCard"
+                aria-live="polite">
+
+                <div class="event-date" id="eventDate">
+                    6–7 DECEMBER 1941
+                </div>
+
+                <h3 id="eventTitle">
+                    The Approaching Conflict
+                </h3>
+
+                <p id="eventDescription">
+                    Tensions in Southeast Asia increased
+                    as the Second World War expanded into the region.
+                </p>
+
+                <p class="source-note">
+                    Source:
+                    <a href="#ref4" id="eventSource">
+                        Australian Official History [4]
+                    </a>
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OPPOSING FORCES -->
+
+<section id="forces">
+
+    <div class="container">
+
+        <p class="section-label">Military History</p>
+
+        <h2>The Opposing Forces</h2>
+
+        <p class="section-description">
+            Understand the military organisations involved
+            in the historical conflict.
+        </p>
+
+        <div class="card-grid">
+
+            <article class="card">
+
+                <img
+                    class="card-image"
+                    src="images/hudson-kota-bharu.jpg"
+                    alt="Royal Australian Air Force archival photograph"
+                    loading="lazy"
+                >
+
+                <p class="caption">
+                    Australian War Memorial · P02266.004
+                </p>
+
+                <div class="card-content">
+
+                    <p class="card-label">ALLIED FORCES</p>
+
+                    <h3>British Commonwealth</h3>
+
+                    <p>
+                        The British Commonwealth forces
+                        included British, Indian and Australian
+                        military personnel involved in the defence
+                        of British Malaya.
+                    </p>
+
+                    <details>
+
+                        <summary>Read more</summary>
+
+                        <div class="details-content">
+
+                            <p>
+                                <strong>Local Commander:</strong><br>
+                                Brigadier B. W. Key
+                            </p>
+
+                            <p>
+                                <strong>Military Organisation:</strong><br>
+                                8th Indian Brigade
+                            </p>
+
+                            <p>
+                                <strong>Air Support:</strong><br>
+                                Royal Australian Air Force
+                            </p>
+
+                            <p class="source-note">
+                                Sources:
+                                <a href="#ref2">[2]</a>
+                                <a href="#ref5">[5]</a>
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <img
+                    class="card-image"
+                    src="images/japanese-aircraft-kota-bharu-1942.jpg"
+                    alt="Japanese military aviation archival photograph"
+                    loading="lazy"
+                >
+
+                <p class="caption">
+                    Japanese aircraft at Kota Bharu, c.1942.
+                    Australian War Memorial · P00618.001
+                </p>
+
+                <div class="card-content">
+
+                    <p class="card-label">JAPANESE FORCES</p>
+
+                    <h3>Imperial Japanese Army</h3>
+
+                    <p>
+                        The Imperial Japanese Army participated
+                        in the Malayan Campaign as part of
+                        Japan's military expansion across
+                        Southeast Asia in World War II.
+                    </p>
+
+                    <details>
+
+                        <summary>Read more</summary>
+
+                        <div class="details-content">
+
+                            <p>
+                                <strong>Local Commander:</strong><br>
+                                Major-General Hiroshi Takumi
+                            </p>
+
+                            <p>
+                                <strong>Military Organisation:</strong><br>
+                                Imperial Japanese Army
+                            </p>
+
+                            <p>
+                                <strong>Historical Campaign:</strong><br>
+                                Malayan Campaign, 1941–1942
+                            </p>
+
+                            <p class="source-note">
+                                Source: <a href="#ref4">[4]</a>
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMMANDERS SECTION -->
+
+<section class="commanders" id="commanders">
+
+    <div class="container">
+
+        <p class="section-label">Historical Figures</p>
+
+        <h2>Key Commanders</h2>
+
+        <p class="section-description">
+            Military leadership during the Malayan Campaign.
+        </p>
+
+        <div class="card-grid">
+
+            <article class="card commander-card">
+
+                <p class="card-label">
+                    ALLIED CAMPAIGN COMMAND
+                </p>
+
+                <img
+                    class="commander-image"
+                    src="images/arthur-percival.jpg"
+                    alt="Lieutenant-General Arthur Percival"
+                    loading="lazy"
+                >
+
+                <h3>Arthur Percival</h3>
+
+                <p class="commander-rank">
+                    Lieutenant-General
+                </p>
+
+                <p class="commander-description">
+                    Arthur Percival served as the General Officer
+                    Commanding British Commonwealth forces
+                    in Malaya during the Second World War.
+                </p>
+
+                <p class="source-note">
+                    Photograph: IWM K 1261A.
+                    <a href="https://www.awm.gov.au/collection/C178100"
+                        target="_blank" rel="noopener noreferrer">
+                        Biographical record
+                    </a>
+                </p>
+
+            </article>
+
+            <article class="card commander-card">
+
+                <p class="card-label">
+                    JAPANESE CAMPAIGN COMMAND
+                </p>
+
+                <img
+                    class="commander-image"
+                    src="images/tomoyuki-yamashita.jpg"
+                    alt="Lieutenant-General Tomoyuki Yamashita"
+                    loading="lazy"
+                >
+
+                <h3>Tomoyuki Yamashita</h3>
+
+                <p class="commander-rank">
+                    Lieutenant-General
+                </p>
+
+                <p class="commander-description">
+                    Tomoyuki Yamashita commanded the Japanese
+                    25th Army during the wider Malayan Campaign
+                    of the Second World War.
+                </p>
+
+                <p class="source-note">
+                    Photograph: AWM 127911.
+                    <a href="https://www.awm.gov.au/collection/C47879"
+                        target="_blank" rel="noopener noreferrer">
+                        Commander record
+                    </a>
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AFTERMATH SECTION -->
+
+<section id="aftermath">
+
+    <div class="container">
+
+        <p class="section-label">Historical Impact</p>
+
+        <h2>Outcome &amp; Aftermath</h2>
+
+        <p class="section-description">
+            Understanding the consequences of the conflict.
+        </p>
+
+        <div class="card-grid">
+
+            <article class="card aftermath-card">
+
+                <h3>The Malayan Campaign</h3>
+
+                <p>
+                    The Battle of Kota Bharu became an
+                    important historical event marking the
+                    beginning of the Malayan Campaign.
+                </p>
+
+            </article>
+
+            <article class="card aftermath-card">
+
+                <h3>Impact on Local Communities</h3>
+
+                <p>
+                    The Second World War significantly affected
+                    the lives of local residents, families and
+                    communities throughout Malaya.
+                </p>
+
+            </article>
+
+            <article class="card aftermath-card">
+
+                <h3>Japanese Occupation</h3>
+
+                <p>
+                    The subsequent Japanese occupation brought
+                    major political, social and economic changes
+                    to British Malaya.
+                </p>
+
+            </article>
+
+            <article class="card aftermath-card">
+
+                <h3>Historical Remembrance</h3>
+
+                <p>
+                    Kota Bharu's War Museum preserves historical
+                    photographs, documents and artefacts for
+                    future generations.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="conclusion">
+
+            <h3>Preserving Our History</h3>
+
+            <p>
+                Learning about the Battle of Kota Bharu allows
+                future generations to appreciate Malaysian
+                history and understand the importance
+                of remembrance, education and peace.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REFERENCES SECTION -->
+
+<section class="references" id="references">
+
+    <div class="container">
+
+        <p class="section-label">Historical Records</p>
+
+        <h2>References &amp; Sources</h2>
+
+        <p class="section-description">
+            Explore historical archives and official records.
+        </p>
+
+        <div class="card-grid">
+
+            <article class="card reference-card" id="ref1">
+
+                <h3>1. Australian War Memorial</h3>
+
+                <p>Historical information about the invasion of Malaya.</p>
+
+                <a
+                    href="https://www.awm.gov.au/collection/E84717"
+                    target="_blank" rel="noopener noreferrer"
+                >
+                    View Source →
+                </a>
+
+            </article>
+
+            <article class="card reference-card" id="ref2">
+
+                <h3>2. Royal Australian Air Force</h3>
+
+                <p>Australian involvement in the Malayan Campaign.</p>
+
+                <a
+                    href="https://www.airforce.gov.au/about-us/history/our-journey/beginning-japanese-invasion-malaya"
+                    target="_blank" rel="noopener noreferrer"
+                >
+                    View Source →
+                </a>
+
+            </article>
+
+            <article class="card reference-card" id="ref3">
+
+                <h3>3. Department of Veterans' Affairs</h3>
+
+                <p>Historical information about World War II.</p>
+
+                <a
+                    href="https://anzacportal.dva.gov.au/resources/japanese-advance-1941-1942"
+                    target="_blank" rel="noopener noreferrer"
+                >
+                    View Source →
+                </a>
+
+            </article>
+
+            <article class="card reference-card" id="ref4">
+
+                <h3>4. Australian Official History</h3>
+
+                <p>Chapter 7 — Widespread Onslaught.</p>
+
+                <a
+                    href="https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/RCDIG1070100/document/5519429.PDF"
+                    target="_blank" rel="noopener noreferrer"
+                >
+                    Read PDF →
+                </a>
+
+            </article>
+
+            <article class="card reference-card" id="ref5">
+
+                <h3>5. Invasion of Malaya</h3>
+
+                <p>Australian Official History, Chapter 8.</p>
+
+                <a
+                    href="https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/RCDIG1070101/document/5519430.PDF"
+                    target="_blank" rel="noopener noreferrer"
+                >
+                    Read PDF →
+                </a>
+
+            </article>
+
+            <article class="card reference-card" id="ref6">
+
+                <h3>6. Kota Bharu War Museum</h3>
+
+                <p>Historical exhibits and wartime collections.</p>
+
+                <a
+                    href="https://info.mpkb.gov.my/muziumperang/index.html"
+                    target="_blank" rel="noopener noreferrer"
+                >
+                    Explore Museum →
+                </a>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DOCUMENTARY SECTION -->
+
+<section class="documentary" id="documentary">
+
+    <div class="container">
+
+        <p class="section-label">Historical Documentary</p>
+
+        <h2>Watch the Documentary</h2>
+
+        <p class="section-description">
+            Discover more about the history of the
+            Battle of Kota Bharu.
+        </p>
+
+        <div class="video-container">
+
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/CmTzgJFdUpo"
+                title="Battle of Kota Bharu Documentary"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+            ></iframe>
+
+        </div>
+
+        <p class="video-note">
+
+            Japanese Landings at Kota Bharu, 8 December 1941
+            — Storm of Steel Military History.
+
+            <a
+                href="https://www.youtube.com/watch?v=CmTzgJFdUpo"
+                target="_blank" rel="noopener noreferrer"
+            >
+                Watch on YouTube
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+
+        <div class="footer-logo">
+            Kota Bharu <span>1941</span>
+        </div>
+
+        <p>
+            Educational History Project ·
+            Preserving Malaysia's Historical Heritage
+        </p>
+
+    </div>
+
+    <a href="#home">Back to Top ↑</a>
+
+</footer>
+
+<!-- =========================================
+     JAVASCRIPT
+     ========================================= -->
+
+<script>
+
+"use strict";
+
+/* BATTLE TIMELINE DATA */
+
+const events = [
+
+    {
+        date: "6–7 DECEMBER 1941",
+        title: "The Approaching Conflict",
+        description:
+            "Tensions across Southeast Asia increased as the Second World War expanded into the region. British Malaya faced the growing threat of conflict.",
+        source: "ref4"
+    },
+
+    {
+        date: "8 DECEMBER 1941",
+        title: "The Invasion of Malaya",
+        description:
+            "The Battle of Kota Bharu marked the beginning of the Malayan Campaign, becoming an important milestone in Malaysian history during World War II.",
+        source: "ref4"
+    },
+
+    {
+        date: "8 DECEMBER 1941",
+        title: "The Allied Defence",
+        description:
+            "British Commonwealth military personnel, including Indian troops and Australian air personnel, were involved in the defence of British Malaya.",
+        source: "ref5"
+    },
+
+    {
+        date: "8 DECEMBER 1941",
+        title: "The Battle of Kota Bharu",
+        description:
+            "The conflict became a significant historical event, affecting military personnel and local communities throughout the region.",
+        source: "ref3"
+    },
+
+    {
+        date: "8–9 DECEMBER 1941",
+        title: "The Wider Malayan Campaign",
+        description:
+            "The Battle of Kota Bharu formed part of the wider Malayan Campaign, which brought major historical changes to Malaya during the Second World War.",
+        source: "ref5"
+    }
+
+];
+
+/* TIMELINE INTERACTION */
+
+const timelineButtons =
+    document.querySelectorAll(".timeline-btn");
+
+const eventCard =
+    document.getElementById("eventCard");
+
+function showEvent(index) {
+
+    const selected = events[index];
+
+    if (!selected) return;
+
+    document.getElementById("eventDate").textContent =
+        selected.date;
+
+    document.getElementById("eventTitle").textContent =
+        selected.title;
+
+    document.getElementById("eventDescription").textContent =
+        selected.description;
+
+    const sourceLink =
+        document.getElementById("eventSource");
+
+    sourceLink.href = "#" + selected.source;
+
+    sourceLink.textContent =
+        "Historical reference [" +
+        selected.source.replace("ref", "") +
+        "]";
+
+    timelineButtons.forEach((button, buttonIndex) => {
+
+        const active = buttonIndex === index;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+    });
+
+    eventCard.classList.remove("animate");
+
+    void eventCard.offsetWidth;
+
+    eventCard.classList.add("animate");
+
+}
+
+timelineButtons.forEach((button, index) => {
+
+    button.addEventListener("click", () => {
+
+        showEvent(index);
+
+    });
+
+    button.addEventListener("keydown", (event) => {
+
+        if (
+            event.key !== "ArrowRight" &&
+            event.key !== "ArrowLeft" &&
+            event.key !== "ArrowUp" &&
+            event.key !== "ArrowDown"
+        ) return;
+
+        event.preventDefault();
+
+        const direction =
+            event.key === "ArrowRight" ||
+            event.key === "ArrowDown" ? 1 : -1;
+
+        const next =
+            (index + direction + timelineButtons.length)
+            % timelineButtons.length;
+
+        showEvent(next);
+
+        timelineButtons[next].focus();
+
+    });
+
+});
+
+showEvent(0);
+
+/* MOBILE MENU */
+
+const menuButton =
+    document.getElementById("menuButton");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+function closeMenu() {
+
+    navLinks.classList.remove("show");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+}
+
+menuButton.addEventListener("click", () => {
+
+    const open =
+        navLinks.classList.toggle("show");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+});
+
+document.querySelectorAll(".nav-links a")
+    .forEach(link => {
+
+        link.addEventListener("click", closeMenu);
+
+    });
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        closeMenu();
+
+    }
+
+});
+
+/* SCROLL PROGRESS BAR */
+
+const progressBar =
+    document.getElementById("progressBar");
+
+const sections =
+    document.querySelectorAll("main section");
+
+const navigationLinks =
+    document.querySelectorAll(".nav-links a");
+
+function updateScroll() {
+
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const percentage =
+        scrollHeight > 0
+        ? (window.scrollY / scrollHeight) * 100
+        : 0;
+
+    progressBar.style.width =
+        Math.max(0, Math.min(100, percentage)) + "%";
+
+    /* ACTIVE NAVIGATION HIGHLIGHT */
+
+    let currentSection = "home";
+
+    sections.forEach(section => {
+
+        if (
+            section.getBoundingClientRect().top <= 150
+        ) {
+
+            currentSection = section.id;
+
+        }
+
+    });
+
+    if (
+        scrollHeight > 0 &&
+        window.scrollY >= scrollHeight - 5
+    ) {
+
+        currentSection =
+            sections[sections.length - 1].id;
+
+    }
+
+    navigationLinks.forEach(link => {
+
+        const active =
+            link.getAttribute("href") === "#" + currentSection;
+
+        link.classList.toggle("active", active);
+
+        if (active) {
+
+            link.setAttribute(
+                "aria-current",
+                "location"
+            );
+
+        } else {
+
+            link.removeAttribute("aria-current");
+
+        }
+
+    });
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateScroll,
+    { passive: true }
+);
+
+window.addEventListener("resize", () => {
+
+    if (window.innerWidth > 1100) {
+
+        closeMenu();
+
+    }
+
+    updateScroll();
+
+});
+
+updateScroll();
+
+</script>
+
+</body>
+
+</html>
